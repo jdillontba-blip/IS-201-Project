@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini Web App | Guessing Game</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:0; background:#0b1220; color:#e5e7eb; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 28px; }
+    a { color:#93c5fd; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .card { background:#111827; border:1px solid #243244; border-radius:16px; padding:18px; margin:16px 0; }
+    .row { display:grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 850px) { .row { grid-template-columns: 1.3fr 0.7fr; } }
+    label { display:block; font-weight:600; margin-bottom:6px; }
+    input, select, button { font: inherit; padding: 10px 12px; border-radius: 12px; border:1px solid #334155; background:#0b1220; color:#e5e7eb; width:100%; }
+    button { cursor:pointer; background:#1d4ed8; border-color:#1d4ed8; font-weight:700; }
+    button:hover { filter: brightness(1.05); }
+    .btn2 { background:#0b1220; border-color:#334155; }
+    .muted { color:#9ca3af; }
+    .msg { font-weight:700; }
+    .pill { display:inline-block; padding:6px 10px; border-radius:999px; background:#0b1220; border:1px solid #334155; margin-right:8px; }
+    .log { max-height: 180px; overflow:auto; padding-right: 6px; }
+    .log ul { margin: 8px 0 0; padding-left: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <a href="index.html">← Back to Scratch Page</a> &nbsp;•&nbsp; <a href="../index.html">Professional Site</a>
+    </div>
+
+    <h1 style="margin:18px 0 8px;">Guess the Number</h1>
+    <p class="muted">Pick a difficulty, then guess the hidden number. You’ll get warmer/colder feedback and attempt stats.</p>
+
+    <div class="row">
+      <div class="card">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div>
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+              <option value="20">Easy (1–20)</option>
+              <option value="100" selected>Normal (1–100)</option>
+              <option value="500">Hard (1–500)</option>
+            </select>
+          </div>
+          <div>
+            <label for="guess">Your guess</label>
+            <input id="guess" type="number" placeholder="Enter a number…" />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+          <button id="submit">Submit guess</button>
+          <button id="newGame" class="btn2">New game</button>
+        </div>
+
+        <p id="message" class="msg" style="margin:14px 0 6px;">Start guessing!</p>
+        <p class="muted" id="hint"></p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px; font-size: 1.1rem;">Stats</h2>
+        <div><span class="pill">Attempts: <span id="attempts">0</span></span></div>
+        <div style="margin-top:10px;"><span class="pill">Best game: <span id="best">—</span></span></div>
+        <div style="margin-top:10px;"><span class="pill">Range: 1–<span id="range">100</span></span></div>
+
+        <div class="log" style="margin-top:14px;">
+          <div class="muted" style="font-weight:700;">Guess log</div>
+          <ul id="log"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let max = 100;
+    let secret = rand(max);
+    let attempts = 0;
+    let best = null;
+    let prevDistance = null;
+
+    const el = (id) => document.getElementById(id);
+    const difficulty = el("difficulty");
+    const guess = el("guess");
+    const msg = el("message");
+    const hint = el("hint");
+    const attemptsEl = el("attempts");
+    const bestEl = el("best");
+    const rangeEl = el("range");
+    const logEl = el("log");
+
+    function rand(m) { return Math.floor(Math.random() * m) + 1; }
+
+    function resetGame() {
+      max = Number(difficulty.value);
+      secret = rand(max);
+      attempts = 0;
+      prevDistance = null;
+      attemptsEl.textContent = attempts;
+      rangeEl.textContent = max;
+      msg.textContent = "New game started. Good luck!";
+      hint.textContent = "Tip: You’ll get warmer/colder feedback after your 2nd guess.";
+      logEl.innerHTML = "";
+      guess.value = "";
+      guess.focus();
+    }
+
+    function addLog(text) {
+      const li = document.createElement("li");
+      li.textContent = text;
+      logEl.prepend(li);
+    }
+
+    function submitGuess() {
+      const g = Number(guess.value);
+      if (!Number.isFinite(g) || g < 1 || g > max) {
+        msg.textContent = `Enter a whole number between 1 and ${max}.`;
+        hint.textContent = "";
+        return;
+      }
+
+      attempts++;
+      attemptsEl.textContent = attempts;
+
+      const distance = Math.abs(secret - g);
+      addLog(`Guess #${attempts}: ${g}`);
+
+      if (g === secret) {
+        msg.textContent = `🎉 Correct! The number was ${secret}.`;
+        hint.textContent = `You solved it in ${attempts} attempt(s).`;
+        if (best === null || attempts < best) best = attempts;
+        bestEl.textContent = best;
+        prevDistance = null;
+        return;
+      }
+
+      const highLow = g < secret ? "Too low." : "Too high.";
+      let temp = "";
+      if (attempts === 1) temp = "Make another guess for warmer/colder feedback.";
+      else if (distance < prevDistance) temp = "Warmer 🔥";
+      else if (distance > prevDistance) temp = "Colder 🧊";
+      else temp = "Same distance 😐";
+
+      msg.textContent = highLow;
+      hint.textContent = temp;
+      prevDistance = distance;
+
+      guess.select();
+    }
+
+    el("submit").addEventListener("click", submitGuess);
+    el("newGame").addEventListener("click", resetGame);
+    difficulty.addEventListener("change", resetGame);
+    guess.addEventListener("keydown", (e) => { if (e.key === "Enter") submitGuess(); });
+
+    resetGame();
+  </script>
+</body>
+</html>
