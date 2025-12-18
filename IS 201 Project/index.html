@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joshua Bailey | Portfolio</title>
+
+  <!-- Bootswatch theme (Bootstrap) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/litera/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-light border-bottom">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="index.html">Joshua Bailey</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="nav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+        <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+        <!-- professional pages do NOT need to link to scratch page -->
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="py-5">
+  <div class="container">
+    <h1 class="display-5 fw-bold mb-2">Hi, I’m Joshua Bailey.</h1>
+    <p class="lead mb-4">My name is Joshua Bailey and I am a full-time student at Brigham Young University in pursuit of a degree in accounting. I am interested in all things business as well as hobbies including reading and being in nature.</p>
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn btn-primary btn-lg" href="resume.html">View Résumé</a>
+      <a class="btn btn-outline-secondary btn-lg" href="projects.html">View Projects</a>
+    </div>
+  </div>
+</header>
+
+<main class="container pb-5">
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="p-4 border rounded-3 h-100">
+        <h2 class="h4">What I’m looking for</h2>
+        <p class="mb-0">Internships in legal assistance, as well as accounting or finance internships. I have an interest in business law and my communication skills and work ethic will translate well to a demanding professional environment.</p>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="p-4 border rounded-3 h-100">
+        <h2 class="h4">Skills snapshot</h2>
+        <ul class="mb-0">
+          <li>Excel / SQL / Tableau</li>
+          <li>Financial analysis</li>
+          <li>Communication & teamwork</li>
+          <li>Financial leadership in D2D sales</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="py-4 border-top">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span class="text-muted">© <span id="y"></span> Joshua Bailey</span>
+    <div class="d-flex gap-3">
+      <!-- Replace these with your real links (NO broken links) -->
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:you@email.com">jdillontba@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
